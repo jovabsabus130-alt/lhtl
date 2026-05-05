@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Learning How to Learn | Study Site</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+	<style>
+		:root {
+			--bg: #07111f;
+			--bg-2: #0d1d33;
+			--panel: rgba(12, 23, 41, 0.82);
+			--panel-2: rgba(17, 32, 56, 0.9);
+			--line: rgba(255, 215, 115, 0.15);
+			--text: #f4f7fb;
+			--muted: #b9c4d8;
+			--gold: #f3c96b;
+			--gold-2: #d7a83d;
+			--green: #55d18b;
+			--red: #ef6b73;
+			--shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+			--radius: 22px;
+			--radius-sm: 16px;
+			--max: 1180px;
+		}
+
+		* { box-sizing: border-box; }
+		html { scroll-behavior: smooth; }
+		body {
+			margin: 0;
+			font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+			color: var(--text);
+			background:
+				radial-gradient(circle at top left, rgba(243, 201, 107, 0.14), transparent 30%),
+				radial-gradient(circle at bottom right, rgba(83, 127, 209, 0.14), transparent 25%),
+				linear-gradient(180deg, var(--bg), #050b14 100%);
+			min-height: 100vh;
+			overflow-x: hidden;
+		}
+
+		body::before {
+			content: "";
+			position: fixed;
+			inset: 0;
+			pointer-events: none;
+			background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+			background-size: 34px 34px;
+			mask-image: linear-gradient(180deg, rgba(0,0,0,0.65), transparent 80%);
+			opacity: 0.22;
+		}
+
+		.loading {
+			position: fixed;
+			inset: 0;
+			z-index: 9999;
+			display: grid;
+			place-items: center;
+			background: #050b14;
+			transition: opacity 0.45s ease, visibility 0.45s ease;
+		}
+
+		.loading.hidden { opacity: 0; visibility: hidden; }
+		.loading-card {
+			display: grid;
+			gap: 14px;
+			place-items: center;
+			text-align: center;
+		}
+		.spinner {
+			width: 68px;
+			height: 68px;
+			border-radius: 50%;
+			border: 4px solid rgba(255,255,255,0.12);
+			border-top-color: var(--gold);
+			animation: spin 1s linear infinite;
+			box-shadow: 0 0 40px rgba(243, 201, 107, 0.18);
+		}
+
+		@keyframes spin { to { transform: rotate(360deg); } }
+		@keyframes riseIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+		.container { width: min(100% - 32px, var(--max)); margin: 0 auto; }
+
+		.topbar {
+			position: sticky;
+			top: 0;
+			z-index: 100;
+			backdrop-filter: blur(18px);
+			background: rgba(6, 13, 23, 0.84);
+			border-bottom: 1px solid rgba(243, 201, 107, 0.16);
+		}
+		.nav {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			gap: 16px;
+			padding: 16px 0;
+		}
+		.brand {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			min-width: max-content;
+		}
+		.brand-mark {
+			width: 42px;
+			height: 42px;
+			border-radius: 14px;
+			background: linear-gradient(145deg, var(--gold), #fff2be 55%, #8b6510);
+			color: #10131c;
+			display: grid;
+			place-items: center;
+			font-weight: 900;
+			box-shadow: 0 12px 30px rgba(243, 201, 107, 0.28);
+		}
+		.brand-copy strong { display: block; font-size: 0.98rem; letter-spacing: 0.02em; }
+		.brand-copy span { color: var(--muted); font-size: 0.82rem; }
+
+		.nav-links {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: flex-end;
+			gap: 8px;
+		}
+		.nav-links a, .pill, .btn, .tab-btn, .flash-nav button, .quiz-option, .copy-btn, .module-tab {
+			border: 1px solid rgba(243, 201, 107, 0.18);
+			background: rgba(255, 255, 255, 0.03);
+			color: var(--text);
+			text-decoration: none;
+			border-radius: 999px;
+			padding: 10px 16px;
+			font: inherit;
+			cursor: pointer;
+			transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+		}
+		.nav-links a:hover, .btn:hover, .tab-btn:hover, .flash-nav button:hover, .quiz-option:hover, .copy-btn:hover, .module-tab:hover {
+			transform: translateY(-2px);
+			border-color: rgba(243, 201, 107, 0.45);
+			box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+		}
+		.nav-links a.active, .module-tab.active, .tab-btn.active, .flash-nav button.active {
+			background: linear-gradient(135deg, rgba(243, 201, 107, 0.24), rgba(215, 168, 61, 0.12));
+			border-color: rgba(243, 201, 107, 0.45);
+			color: #fff9df;
+		}
+
+		main { padding-bottom: 72px; }
+		section { scroll-margin-top: 100px; }
+		.hero {
+			padding: 38px 0 22px;
+			animation: riseIn 0.9s ease both;
+		}
+		.hero-grid {
+			display: grid;
+			grid-template-columns: 1.2fr 0.8fr;
+			gap: 24px;
+			align-items: stretch;
+		}
+		.hero-panel, .card, .quiz-card, .flash-shell, .module-shell, .summary-card, .results-card {
+			background: linear-gradient(180deg, rgba(16, 29, 48, 0.92), rgba(9, 18, 32, 0.92));
+			border: 1px solid rgba(243, 201, 107, 0.12);
+			box-shadow: var(--shadow);
+			border-radius: var(--radius);
+		}
+		.hero-panel { padding: 28px; position: relative; overflow: hidden; }
+		.hero-panel::after {
+			content: "";
+			position: absolute;
+			inset: auto -20% -30% auto;
+			width: 320px;
+			height: 320px;
+			border-radius: 50%;
+			background: radial-gradient(circle, rgba(243,201,107,0.22), transparent 65%);
+			pointer-events: none;
+		}
+		.eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: 0.24em; font-size: 0.73rem; font-weight: 800; }
+		h1, h2, h3, h4, p { margin-top: 0; }
+		h1 {
+			font-size: clamp(2.45rem, 6vw, 4.9rem);
+			line-height: 0.96;
+			margin: 10px 0 16px;
+			max-width: 12ch;
+		}
+		.hero-panel p { color: var(--muted); font-size: 1.03rem; line-height: 1.7; max-width: 70ch; }
+		.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 14px; }
+		.btn.primary {
+			background: linear-gradient(135deg, var(--gold), #f7df9c);
+			color: #131721;
+			font-weight: 800;
+			border-color: transparent;
+		}
+		.btn.secondary { background: rgba(255,255,255,0.04); }
+		.weights {
+			display: grid;
+			grid-template-columns: repeat(4, 1fr);
+			gap: 12px;
+			margin-top: 22px;
+		}
+		.weight {
+			padding: 14px 12px;
+			border-radius: 18px;
+			background: rgba(255,255,255,0.03);
+			border: 1px solid rgba(243, 201, 107, 0.11);
+		}
+		.weight strong { display: block; font-size: 1.28rem; color: #fff; }
+		.weight span { color: var(--muted); font-size: 0.92rem; }
+
+		.hero-side { display: grid; gap: 16px; }
+		.hero-side .summary-card { padding: 20px; }
+		.hero-side h3 { margin-bottom: 10px; }
+		.list { margin: 0; padding-left: 18px; color: var(--muted); line-height: 1.8; }
+		.mini-badge { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 8px 12px; background: rgba(243, 201, 107, 0.08); color: #fff4d1; border: 1px solid rgba(243, 201, 107, 0.14); font-size: 0.9rem; }
+
+		.section-title { display: flex; justify-content: space-between; align-items: end; gap: 14px; margin: 56px 0 16px; }
+		.section-title h2 { font-size: clamp(1.6rem, 3vw, 2.5rem); margin: 0; }
+		.section-title p { margin: 0; color: var(--muted); max-width: 68ch; }
+
+		.summaries { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+		.summary-card { padding: 20px; min-height: 100%; }
+		.summary-card .tag { display: inline-block; font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.2em; color: var(--gold); margin-bottom: 10px; }
+		.summary-card p { color: var(--muted); line-height: 1.75; margin-bottom: 0; }
+		.summary-card h3 { margin: 0 0 12px; font-size: 1.15rem; }
+		.course-structure { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.wide-card { grid-column: 1 / -1; }
+		.mindset-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 8px; }
+		.mindset-box { padding: 18px; border-radius: 18px; border: 1px solid rgba(243, 201, 107, 0.1); background: rgba(255,255,255,0.03); }
+		.mindset-box h3 { margin: 0 0 10px; }
+		.mindset-box p { margin-bottom: 8px; }
+		.fixed-box { border-color: rgba(239, 107, 115, 0.22); }
+		.growth-box { border-color: rgba(85, 209, 139, 0.22); }
+		.action-panel {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			gap: 12px;
+			flex-wrap: wrap;
+			margin-bottom: 12px;
+		}
+		.action-group {
+			display: flex;
+			gap: 10px;
+			flex-wrap: wrap;
+			align-items: center;
+		}
+		.action-note { margin: 0; color: var(--muted); line-height: 1.7; }
+		.hidden-source {
+			display: none;
+		}
+
+		.module-shell { overflow: hidden; }
+		.module-tabs {
+			display: flex;
+			gap: 10px;
+			padding: 16px;
+			flex-wrap: wrap;
+			border-bottom: 1px solid rgba(243, 201, 107, 0.1);
+			background: rgba(255,255,255,0.02);
+		}
+		.module-tab { border-radius: 14px; }
+		.module-content { padding: 18px; }
+		.module-panel { display: none; animation: riseIn 0.5s ease; }
+		.module-panel.active { display: block; }
+		.module-note { color: var(--muted); margin: 0 0 18px; }
+		.module-text, .fulltext {
+			white-space: pre-wrap;
+			user-select: text;
+			line-height: 1.75;
+			color: #eef2ff;
+			background: rgba(255,255,255,0.02);
+			border: 1px solid rgba(243,201,107,0.08);
+			border-radius: 18px;
+			padding: 20px;
+			max-height: 70vh;
+			overflow: auto;
+			font-size: 0.98rem;
+		}
+		.module-source { display: none; }
+		.study-reader {
+			display: grid;
+			gap: 10px;
+			margin-bottom: 12px;
+		}
+		.study-unit {
+			border: 1px solid rgba(243, 201, 107, 0.11);
+			border-radius: 18px;
+			background: rgba(255,255,255,0.02);
+			overflow: hidden;
+		}
+		.study-unit summary {
+			list-style: none;
+			cursor: pointer;
+			padding: 14px 16px;
+			font-weight: 700;
+			color: #fff;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			gap: 12px;
+			font-size: 0.98rem;
+		}
+		.study-unit summary::-webkit-details-marker { display: none; }
+		.study-unit summary::after {
+			content: '+';
+			color: var(--gold);
+			font-size: 1.2rem;
+			line-height: 1;
+		}
+		.study-unit[open] summary::after { content: '–'; }
+		.study-body {
+			padding: 0 16px 16px;
+			white-space: pre-wrap;
+			line-height: 1.75;
+			color: #eef2ff;
+			font-size: 0.94rem;
+			opacity: 0.96;
+		}
+		.study-outline {
+			display: flex;
+			gap: 8px;
+			flex-wrap: wrap;
+			margin-bottom: 14px;
+		}
+		.study-chip {
+			padding: 7px 10px;
+			border-radius: 999px;
+			background: rgba(243, 201, 107, 0.08);
+			border: 1px solid rgba(243, 201, 107, 0.14);
+			color: #fff3cd;
+			font-size: 0.78rem;
+			white-space: nowrap;
+		}
+		.study-summary {
+			padding: 0 16px 12px;
+			color: var(--muted);
+			font-size: 0.88rem;
+			line-height: 1.65;
+		}
+		.module-tools { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+		.copy-wrap { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+		.copy-confirm { color: #bff3d1; font-weight: 700; min-height: 1.2em; }
+
+		.quiz-sticky {
+			position: sticky;
+			top: 74px;
+			z-index: 50;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			gap: 18px;
+			flex-wrap: wrap;
+			padding: 16px 18px;
+			border-radius: 18px;
+			background: rgba(11, 20, 36, 0.92);
+			border: 1px solid rgba(243, 201, 107, 0.12);
+			box-shadow: var(--shadow);
+		}
+		.scoreline { display: flex; flex-direction: column; gap: 4px; }
+		.scoreline strong { font-size: 1.1rem; }
+		.scoreline span { color: var(--muted); }
+		.quiz-intro { color: var(--muted); line-height: 1.8; margin: 0 0 16px; }
+		.quiz-shell {
+			display: grid;
+			gap: 14px;
+		}
+		.legend {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 10px;
+			margin: 14px 0 22px;
+		}
+		.legend div {
+			padding: 14px 16px;
+			border-radius: 16px;
+			background: rgba(255,255,255,0.03);
+			border: 1px solid rgba(243,201,107,0.09);
+			color: var(--muted);
+		}
+		.legend b { color: #fff; }
+		.quiz-list { display: grid; gap: 16px; }
+		.quiz-card { padding: 22px; }
+		.quiz-card.correct { border-color: rgba(85, 209, 139, 0.5); box-shadow: 0 0 0 1px rgba(85, 209, 139, 0.18), var(--shadow); }
+		.quiz-card.incorrect { border-color: rgba(239, 107, 115, 0.48); }
+		.question-head { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+		.q-num { color: var(--gold); font-weight: 800; text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.75rem; }
+		.question { font-size: 1.08rem; line-height: 1.65; margin: 10px 0 16px; }
+		.quiz-options { display: grid; gap: 10px; }
+		.quiz-option {
+			width: 100%;
+			text-align: left;
+			border-radius: 16px;
+			padding: 14px 16px;
+			line-height: 1.5;
+			display: flex;
+			gap: 12px;
+			align-items: flex-start;
+			border-color: rgba(243,201,107,0.14);
+		}
+		.quiz-option .letter {
+			width: 28px;
+			min-width: 28px;
+			height: 28px;
+			border-radius: 50%;
+			display: grid;
+			place-items: center;
+			background: rgba(255,255,255,0.06);
+			font-weight: 800;
+			color: var(--gold);
+			margin-top: 1px;
+		}
+		.quiz-option.correct { background: rgba(85, 209, 139, 0.12); border-color: rgba(85, 209, 139, 0.58); }
+		.quiz-option.incorrect { background: rgba(239, 107, 115, 0.12); border-color: rgba(239, 107, 115, 0.58); }
+		.quiz-expl { margin-top: 14px; color: #dbe5f6; line-height: 1.7; min-height: 1.4em; }
+		.quiz-pager {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			gap: 12px;
+			flex-wrap: wrap;
+		}
+		.quiz-pager .pager-info {
+			color: var(--muted);
+			font-weight: 600;
+		}
+		.quiz-foot { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 20px; }
+		.results-card { padding: 20px; margin-top: 18px; }
+		.results-grid { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.result-item {
+			padding: 14px 16px;
+			border-radius: 16px;
+			background: rgba(255,255,255,0.03);
+			border: 1px solid rgba(243,201,107,0.08);
+		}
+		.result-item strong { display: block; font-size: 1.02rem; margin-bottom: 4px; }
+		.result-item span { color: var(--muted); }
+
+		.flash-shell { padding: 18px; }
+		.flash-top { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+		.flash-filters { display: flex; gap: 10px; flex-wrap: wrap; }
+		.flash-main {
+			display: grid;
+			grid-template-columns: 1fr 300px;
+			gap: 18px;
+			align-items: stretch;
+		}
+		.flash-card {
+			perspective: 1400px;
+			min-height: 340px;
+		}
+		.flash-inner {
+			position: relative;
+			width: 100%;
+			height: 100%;
+			min-height: 340px;
+			transform-style: preserve-3d;
+			transition: transform 0.75s cubic-bezier(.2,.8,.2,1);
+		}
+		.flash-card.flipped .flash-inner { transform: rotateY(180deg); }
+		.flash-face {
+			position: absolute;
+			inset: 0;
+			border-radius: 22px;
+			padding: 24px;
+			backface-visibility: hidden;
+			display: grid;
+			align-content: center;
+			text-align: left;
+			background: linear-gradient(180deg, rgba(18, 31, 54, 0.95), rgba(9, 18, 32, 0.95));
+			border: 1px solid rgba(243, 201, 107, 0.12);
+			box-shadow: var(--shadow);
+		}
+		.flash-back { transform: rotateY(180deg); }
+		.flash-label { color: var(--gold); text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.72rem; font-weight: 800; }
+		.flash-term { font-size: clamp(1.45rem, 3vw, 2.15rem); font-weight: 800; line-height: 1.15; margin: 10px 0 12px; }
+		.flash-answer { color: var(--muted); line-height: 1.8; white-space: pre-wrap; }
+		.flash-side {
+			display: grid;
+			gap: 14px;
+			align-content: start;
+		}
+		.flash-progress {
+			height: 14px;
+			background: rgba(255,255,255,0.07);
+			border-radius: 999px;
+			overflow: hidden;
+			border: 1px solid rgba(243,201,107,0.09);
+		}
+		.flash-progress > div { height: 100%; background: linear-gradient(90deg, var(--gold), #fff1bf); width: 0%; transition: width 0.35s ease; }
+		.flash-meta { color: var(--muted); display: grid; gap: 8px; }
+		.flash-nav { display: flex; gap: 10px; flex-wrap: wrap; }
+
+		.footer {
+			margin-top: 64px;
+			padding: 32px 0 42px;
+			color: var(--muted);
+			border-top: 1px solid rgba(243, 201, 107, 0.1);
+		}
+
+		.hidden { display: none !important; }
+		.ok { color: #bff3d1; }
+		.warn { color: #ffd58f; }
+		.muted { color: var(--muted); }
+		.divider {
+			margin: 52px 0;
+			height: 1px;
+			background: linear-gradient(90deg, transparent, rgba(243,201,107,0.35), transparent);
+		}
+
+		@media (max-width: 1024px) {
+			.hero-grid, .summaries, .flash-main, .results-grid { grid-template-columns: 1fr; }
+			.weights { grid-template-columns: repeat(2, 1fr); }
+			.nav { flex-direction: column; align-items: flex-start; }
+			.nav-links { justify-content: flex-start; }
+		}
+		@media (max-width: 720px) {
+			.container { width: min(100% - 20px, var(--max)); }
+			h1 { max-width: 100%; }
+			.weights { grid-template-columns: 1fr; }
+			.legend { grid-template-columns: 1fr; }
+			.quiz-sticky { top: 0; }
+			.flash-card, .flash-inner { min-height: 320px; }
+			.module-text, .fulltext { max-height: 58vh; }
+		}
+	</style>
+</head>
+<body>
+	<div class="loading" id="loading">
+		<div class="loading-card">
+			<div class="spinner"></div>
+			<div class="eyebrow">Learning How to Learn</div>
+			<strong>Loading your study system</strong>
+		</div>
+	</div>
+
+	<header class="topbar">
+		<div class="container nav">
+			<div class="brand">
+				<div class="brand-mark">L</div>
+				<div class="brand-copy">
+					<strong>Learning How to Learn</strong>
+					<span>Exam-focused study site</span>
+				</div>
+			</div>
+			<nav class="nav-links" aria-label="Primary">
+				<a href="#home" class="active">Home</a>
+				<a href="#module4-fulltext">Module 4 (Full Text)</a>
+				<a href="#modules123">Modules 1–3 (Full Text)</a>
+				<a href="#quiz">Quiz</a>
+				<a href="#flashcards">Flashcards</a>
+			</nav>
+		</div>
+	</header>
+
+	<main>
+		<section class="hero" id="home">
+			<div class="container hero-grid">
+				<div class="hero-panel">
+					<div class="eyebrow">Landing Page</div>
+					<h1>Module 4 first. Score higher faster.</h1>
+				  <p>This study site is built to help a student score 100% by front-loading the highest-weighted module: mnemonics, chunking, mental models, visualization, memory palace, desirable difficulty, the Dunning-Kruger effect, setbacks, stress, and mindfulness.</p>
+					<div class="hero-actions">
+						<a class="btn primary" href="#module4-fulltext">Start with Module 4</a>
+						<a class="btn secondary" href="#quiz">Jump to Quiz</a>
+					</div>
+					<div class="weights" aria-label="Weightage breakdown">
+						<div class="weight"><strong>20%</strong><span>Module 1</span></div>
+						<div class="weight"><strong>20%</strong><span>Module 2</span></div>
+						<div class="weight"><strong>20%</strong><span>Module 3</span></div>
+						<div class="weight"><strong>40%</strong><span>Module 4</span></div>
+					</div>
+				</div>
+				<div class="hero-side">
+					<div class="summary-card">
+				    <div class="mini-badge">Module 4 priority stack</div>
+				    <h3>What to focus on first</h3>
+						<ul class="list">
+				      <li>Mnemonics and chunking help convert dense content into smaller, retrievable parts.</li>
+				      <li>Mental models and visualization help you simplify complex ideas and keep them organized in memory.</li>
+				      <li>Desirable difficulty, setbacks, and stress tools keep your learning resilient under pressure.</li>
+						</ul>
+					</div>
+					<div class="summary-card">
+				    <h3>Module 4 study order</h3>
+						<ul class="list">
+				      <li>Read the Module 4 full text first.</li>
+				      <li>Answer the quiz and review each explanation immediately.</li>
+				      <li>Use the flashcards to reinforce the exact terms and definitions from Module 4.</li>
+				      <li>Only then move to the broader summaries below for the rest of the course.</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<div class="container">
+			<div class="section-title">
+				<div>
+					<h2>Course Blueprint</h2>
+					<p>A scannable course structure built only from the provided text, starting with a memory challenge and moving from theory to practical mastery.</p>
+				</div>
+			</div>
+			<div class="summaries course-structure">
+				<article class="summary-card wide-card">
+					<div class="tag">Hook</div>
+					<h3>Memory Hack Game</h3>
+					<p><strong>Apple, Train, Mirror, Ocean, Book, Cat, Mountain, Phone, Chair, Star, Key, River.</strong> The point of the 12-word list is simple: disconnected information is hard to hold, but meaning, images, and groups make recall much easier.</p>
+					<p><strong>Why it matters:</strong> the hook proves that learning improves when you stop memorizing randomly and start organizing intentionally.</p>
+				</article>
+				<article class="summary-card">
+					<div class="tag">Module 1</div>
+					<h3>Thinking Modes</h3>
+					<p><strong>Focused thinking</strong> is the flashlight beam: deliberate, narrow, and analytical. <strong>Diffused thinking</strong> is the wider, relaxed mode that helps ideas connect. The pinball analogy shows why both modes matter for learning and insight.</p>
+				</article>
+				<article class="summary-card">
+					<div class="tag">Module 2</div>
+					<h3>Memory System + Learning Steps</h3>
+					<p><strong>Short-term memory</strong> is the temporary whiteboard; <strong>long-term memory</strong> is the library. Learning moves through <strong>encoding</strong>, <strong>consolidation</strong>, and <strong>retrieval</strong>, so the goal is not exposure alone but transfer into durable knowledge.</p>
+				</article>
+				<article class="summary-card">
+					<div class="tag">Module 3</div>
+					<h3>Neuroplasticity + Growth Mindset</h3>
+					<p>The brain strengthens with practice. Carol Dweck’s research and the power of <strong>“yet”</strong> show the difference between <strong>Fixed Mindset</strong> and <strong>Growth Mindset</strong>: one stops at failure, the other treats failure as a signal to adapt.</p>
+				</article>
+				<article class="summary-card wide-card">
+					<div class="tag">Module 4</div>
+					<h3>Practical Mastery Deep Dive</h3>
+					<p>Module 4 turns memory theory into action. Start with <strong>Strategy 1: Visual Linking</strong> and <strong>Strategy 2: Chunking</strong> from the Memory Hack Game, then extend them into mnemonics, mental models, visualization, memory palaces, desirable difficulty, resilience, stress control, and active recall.</p>
+					<p>This is the bridge from knowing facts to <strong>using</strong> them on complex topics.</p>
+				</article>
+			</div>
+
+			<div class="card" style="padding:20px; margin-top: 18px;">
+				<div class="tag">Mindset Contrast</div>
+				<div class="mindset-grid">
+					<div class="mindset-box fixed-box">
+						<h3>Fixed Mindset</h3>
+						<p>“I am not intelligent.”</p>
+						<p>“I am helpless.”</p>
+						<p>Failure is treated as a verdict.</p>
+					</div>
+					<div class="mindset-box growth-box">
+						<h3>Growth Mindset</h3>
+						<p>“I cannot do this task yet.”</p>
+						<p>“I will try another strategy.”</p>
+						<p>Failure is treated as feedback and fuel for practice.</p>
+					</div>
+				</div>
+			</div>
+
+			<div class="divider"></div>
+
+			<section id="module4-fulltext">
+				<div class="section-title">
+					<div>
+						<h2>Module 4 Full Text</h2>
+						<p>Use the copy button and the structured notebook link instead of the long reading block.</p>
+					</div>
+				</div>
+				<div class="card" style="padding:18px;">
+					<div class="action-panel">
+						<div class="action-group">
+							<button class="copy-btn" id="copyModule4Top">Copy All Text</button>
+							<a class="btn secondary" href="https://notebooklm.google.com/notebook/95f7ec91-798d-4ac0-9b55-7bcdaa84f48e" target="_blank" rel="noreferrer noopener">Open Structured Module</a>
+						</div>
+						<span class="copy-confirm" id="copyModule4MsgTop"></span>
+					</div>
+					<pre class="hidden-source" id="module4Text">What are Mnemonics and Chunking?
+Support
+Student App | Kalvium
+
+Introduction
+We have all met that one person who remembers everything by looking at it once.
+
+But, sometimes we are in a situation like this:
+
+
+How to overcome that?
+
+In this module, you will learn several techniques which will help you in remembering information not just in the subjects that you are learning, but also in life.
+
+In the previous lessons, you had studied that your brain has three types of memories. Remember? Can you guess what were they?
+
+They are
+Working Memory
+
+Short Term Memory
+
+Long Term Memory
+
+In order to remember something for a very long time, you need to have a deep understanding of it and it will be transferred to your long-term memory.
+
+Let's look at two memory techniques which will help you engrave information in your long-term memory.
+
+What is Mnemonics?
+Mnemonics is when you associate information with some sort of pattern in order to remember it better. You take the first letter of every word and make an acronym out of it.
+
+The most popular one that all of you might have studied in school is:
+
+
+Credits: Happy Okapi
+
+Another popular one is:
+
+
+Credits: Geeks for geeks
+
+Why does it work?
+When you first think about it, you may think that mnemonics do not work because you have to remember an additional piece of information. But, that is why they work.
+
+Think of your brain as a filing cabinet where you are storing information. Research has proved that recalling information becomes easier if it is connected to some other information.
+
+How to make your own mnemonics?
+1. It should be simple
+VIBGYOR is a popular mnemonic to remember the colours of the rainbow. It is simple and easy to remember. Your brain is familiar with the word because many people have already used this mnemonic.
+
+But, what if you tried to remember it as:
+
+
+Too complicated, isn't it?
+
+Hence, the memory would not be as strong as a simple mnemonic.
+
+2. Relevance
+Always try to make mnemonics that be easily linked to the content. They should be somewhat related to the content.
+
+
+For eg: First aid care for a stroke is remembered as F.A.S.T (Face, Arms, Speech, Time)) which is connected to Act Fast because that's what you do when someone gets a stroke.
+
+3. Visual
+When you make things visual, you will be activating more than one part of your brain.
+
+For eg:
+When you associate VIBGYOR to the rainbow, then it will activate the visual part of your brain as well.
+
+When you associate the word LOUD with colours, then the auditory and visual parts of the brain will be stimulated and the memory will be retrieved.
+
+Also, visual mnemonic uses smaller brain capacity. Our brain processes visual information 60,000x faster than text information.
+
+Let's look at an example. In this example, we will study about the mosquito that causes dengue fever.
+
+Watch this video from 1.49-4.50
+
+
+4. Musical Mnemonics
+
+Encoding information successfully into your memory can be achieved through music. The well-known "A-B-C" song is a prime example, but the possibilities are endless. From learning the countries of Africa to science cycles, memory verses, and math equations, setting information to music proves effective. While pre-made educational songs exist, you can also create your own. Importantly, musical talent is not a prerequisite; the mnemonic power of this method doesn't hinge on musical prowess or accurate notation.
+
+Let's look at some more examples of mnemonic
+
+Mnemonic Examples
+
+Credits: Crest Olympiads
+
+
+Credits: Vedantu
+
+
+You can always use the help of AI tools to create these mnemonics.
+
+Let's move to the second part of the lesson: Chunking.
+
+What is Chunking?
+What if you have to eat your breakfast, lunch and dinner in one meal? Can you finish all three meals at once? That would be highly unlikely.
+
+Similarly, your brain cannot remember a huge piece of information at once. But, it can be possible if you follow the process of chunking.
+
+Chunking involves breaking down information into manageable units or "chunks" to enhance understanding and memory. By organizing and grouping related concepts, chunking facilitates easier recall and application of knowledge.
+
+Your short-term memory can hold only 5-9 items in its storage device. But, it can hold four chunks of information
+
+Let's look at some examples:
+
+One very common example is the way you memorize phone numbers.
+
+
+To know more about chunking, watch this video:
+
+
+Now, let's look at some examples to understand chunking better:
+
+Chunking examples:
+Look at the following names of the country:
+
+Brazil
+Japan
+Brunei
+Canada
+Nigeria
+Ghana
+Mexico
+South Korea
+Argentina
+France
+South Africa
+Italy
+India
+Saudi Arabia
+Germany
+China
+United States
+United Kingdom
+Egypt
+Turkey
+Indonesia
+Sweden
+Peru
+Spain
+Thailand
+Kenya
+Greece
+Chile
+Vietnam
+Norway
+Try to memorize this in the next 2 minutes.
+
+Were you able to do it? It is close to impossible.
+
+Let's chunk it and try again. We can chunk it in different ways. We can group them according to alphabetical order or according to continents. Let's try to chunk it according to continents:
+
+
+Let's look at another example:
+
+Many of us were tasked by our parents to fetch groceries from the store, and we'd incessantly repeat the list to ourselves until we reached our destination.
+
+We would repeat:
+
+Tomatoes
+Onions
+Milk
+Eggs
+Bread
+Curd
+Cheese
+Butter
+Coffee
+
+Along the way, we'd tune out everything and everyone, solely focused on the repetition, knowing that any pause might lead to forgetting the items on the list.
+
+Let's chunk this grocery list.
+
+
+With that, we’ve come to the end of the lesson. Take the quiz and mark the lesson as complete. Happy learning!
+</pre>
+				</div>
+			</section>
+
+			<div class="divider"></div>
+
+			<section id="modules123">
+				<div class="section-title">
+					<div>
+						<h2>Modules 1–3 Full Text</h2>
+						<p>Each module sits in its own tab so the full text stays readable and selectable without leaving the page.</p>
+					</div>
+				</div>
+				<div class="module-shell">
+					<div class="module-tabs" role="tablist" aria-label="Modules 1 to 3">
+						<button class="module-tab active" data-target="module1-panel">Module 1</button>
+						<button class="module-tab" data-target="module2-panel">Module 2</button>
+						<button class="module-tab" data-target="module3-panel">Module 3</button>
+					</div>
+					<div class="module-content">
+						<div class="module-panel active" id="module1-panel">
+							<div class="action-panel">
+								<p class="action-note">Learning fundamentals, brain science, growth mindset, learning styles.</p>
+								<div class="action-group">
+									<a class="btn secondary" href="https://notebooklm.google.com/notebook/95f7ec91-798d-4ac0-9b55-7bcdaa84f48e" target="_blank" rel="noreferrer noopener">Open Structured Module</a>
+								</div>
+							</div>
+							<pre class="hidden-source">Have you ever wondered why some people learn effortlessly while others struggle? Or felt like your mind is running a thousand tabs at once - jumping from topic to topic, but nothing really sticks?
+
+No matter how hard you study, sometimes it feels like you forget everything the next day.
+
+You’re not alone. Most of us try to work harder, not smarter and that’s exactly the challenge this course will help you tackle.
+
+Welcome to "Learning How to Learn"
+
+A course designed to unlock your brain’s hidden potential.
+
+What Does Learning How to Learn Mean?
+Learning how to learn is about understanding how your brain naturally works and using simple strategies to study smarter. It’s not about working harder, but about working strategically, finding methods that actually help you remember, apply, and build on information effectively.
+
+In this course, you’ll explore techniques like creating associations, breaking information into chunks, and practicing active recall. These strategies turn scattered knowledge into organized, usable insights.
+
+By mastering these approaches, you’ll not only improve your memory, but also develop critical thinking skills, solve problems faster, and gain confidence in learning anything new.
+
+Introduction
+Have you ever spent hours studying, only to forget everything the next day? Or wondered why some people seem to "just get it" while others struggle, even when working just as hard?
+
+The truth is:
+learning isn’t just about trying harder, it’s about working with your brain, not against it.
+
+What is the difference between focused and diffused thinking?
+Focused Thinking:
+Focused thinking, often referred to as the "focused mode," involves concentrated, deliberate, and analytical thought processes.
+
+Diffused Thinking:
+Diffused thinking, often known as the "diffused mode," is a more relaxed, unfocused state of thinking.
+
+What is the difference between short-term memory and long-term memory?
+Short-Term Memory (STM):
+Think of STM like a whiteboard in a classroom. It's a temporary storage system where you jot down important notes during a class or a meeting.
+
+Long-Term Memory (LTM)
+Imagine LTM as a huge library. This library can store thousands of books, and it's where you keep valuable and long-lasting information.
+
+What is the process of learning?
+Step 1: Encoding
+Step 2: Consolidation
+Step 3: Retrieval
+
+What is neuroplasticity?
+The brain is adaptable. It can be changed just like plastic, hence the term neuroplasticity or brain plasticity.
+
+What is Growth Mindset?
+A growth mindset is like having a "Yes, I can learn and grow" attitude. It's when you believe that your brain is like a muscle you can work out to get stronger.
+
+What is the connection between Growth Mindset and learning effectively?
+Growth mindset and Neuroplasticity are directly aligned with each other.
+
+What are the positives of having a growth mindset?
+🎯 Embracing Challenges:
+💪 Effort and Persistence:
+🤘 Adaptability:
+🧠 Overcoming Limiting Beliefs:
+
+What are the 3 types of learning in psychology?
+1. Classical Conditioning
+2. Operant Conditioning
+3. Observational Conditioning
+
+What is the meaning of Learning Style?
+Learning styles refer to the diverse ways individuals prefer to approach and engage with learning activities.
+
+What are learning style models?
+1. Gardner's Theory of Multiple Intelligences
+2. Kolb’s Learning Styles And Experiential Learning Cycle
+
+⚠️ Disclaimer!
+Do not place yourself in a box. Don't stop yourself from exploring and experimenting with different learning strategies.
+
+Happy Learning !</pre>
+						</div>
+						<div class="module-panel" id="module2-panel">
+							<div class="action-panel">
+								<p class="action-note">Time management, goals, procrastination, focus.</p>
+								<div class="action-group">
+									<a class="btn secondary" href="https://notebooklm.google.com/notebook/95f7ec91-798d-4ac0-9b55-7bcdaa84f48e" target="_blank" rel="noreferrer noopener">Open Structured Module</a>
+								</div>
+							</div>
+							<pre class="hidden-source">Time Management for Effective Learning
+
+How many of us have crammed a semester's worth of syllabus a night before the exam?
+
+How many of us have submitted our assignments one minute before the due time?
+
+Most of us are guilty of doing this. We are guilty of mindlessly scrolling our Instagram, Reddit or YouTube till we realize that it has been hours that we are on those apps.
+
+This not only affects one's mental health, it also affects one's schedule. Due to procrastination and bad time management, we often hurry at the last moment.
+
+What are some time management techniques for effective learning?
+1. To-do list
+2. The atomic 80/20 rule:
+3. Pomodoro Technique
+4. Time Blocking
+5. Grayscale (Mobile Phone)
+6. Eisenhower Matrix
+7. Eat That Frog: Tackle the Ugliest Task First
+8. Two-Minute Rule: Just Do It
+9. Prioritization
+10. The Cajun Koi Method
+
+How to Achieve Goals in Your Learning Journey
+
+How to set goals?
+1. WOOP Goals
+2. OKRs: Objectives and Key Results
+
+Tips for Goal Achievement:
+1. Forget the goal, focus on the system:
+2. Yin and Yang
+
+How to Beat Procrastination?
+
+This lesson is about 4 tangible techniques to overcome procrastination.
+
+Technique #1. The flow state
+Technique #2. The 2-minute rule
+Technique #3. The Pomodoro Technique
+Technique #4. Accountability buddy
+
+The Science of Focus and Avoiding Distractions
+
+How Does Distraction work in the brain?
+Your brain is constantly looking for rewards, and distractions like notifications, social media, reels and even random thoughts provide a quick hit of dopamine, the “feel-good” chemical.
+
+What are the Hidden Cost of Distractions?
+1. Loss of Deep Work & Productivity
+2. Decreased Cognitive Performance
+3. Weakened Attention Span
+
+How Does Focus Work in the Brain?
+1. The Prefrontal Cortex (PFC)
+2. The Reticular Activating System (RAS)
+3. Dopamine & The Reward System
+
+What are the Different Types of Attention?
+
+What is Focus Fatigue?
+In other words, why you lose concentration?
+
+The Ultradian Rhythm Solution
+Your brain works in 90-minute focus cycles before needing a break.
+
+Best Practices to Maintain Focus:
+✅ Work in 90-minute deep work blocks.
+✅ Take short, intentional breaks.
+✅ Get enough sleep.
+
+Happy Learning!</pre>
+						</div>
+						<div class="module-panel" id="module3-panel">
+							<div class="action-panel">
+								<p class="action-note">Smart notes, mind maps, active recall, spaced repetition.</p>
+								<div class="action-group">
+									<a class="btn secondary" href="https://notebooklm.google.com/notebook/95f7ec91-798d-4ac0-9b55-7bcdaa84f48e" target="_blank" rel="noreferrer noopener">Open Structured Module</a>
+								</div>
+							</div>
+							<pre class="hidden-source">How to take smart notes?
+
+Introduction:
+Smart note-taking is a game-changer, transforming your ability to capture and remember key information. It is not writing everything that your professor has said word for word, but note-taking is an art which you can use to write down the notes in your style which will make it easier for you to understand.
+
+What are the different types of note-taking methods?
+1. The Cornell Method
+2. Mind-Map Method
+3. The Q.E.C Method
+4. The P.S.A Method
+5. The Outline Method
+6. K-W-L Method
+
+The Power of Mind Maps
+
+Mind maps turn complex information into a structured, visual, and highly memorable format.
+
+How to Create a Mind Map?
+Step 1: Central Idea – Start With the Heart
+Step 2: Branches – Identify the Big Pieces
+Step 3: Split – Break It Down Further
+Step 4: Connect – Show Relationships
+Step 5: Visualize – Make It Memorable
+
+How to read and comprehend actively?
+
+What is Active Reading?
+Active reading is a strategic and engaged approach to reading that goes beyond simply scanning words on a page.
+
+How to read actively?
+1. Pseudo Skimming
+2. Einstein Strategy
+3. Marginalia
+
+Comprehension
+1. Previewing
+2. Activating Prior Knowledge:
+3. Questioning:
+4. Visualizing and using graphics:
+5. Re-reading
+6. Re-telling
+
+The Power of Spaced Repetition
+
+What is Spaced Repetition?
+Spaced Repetition is spacing out the concept or topic that you are studying.
+
+What are the ways to Spaced Repetition?
+1. Interleaving
+2. End-of-the-Day Review
+3. The Shoebox Method
+4. Study Timetable
+5. Space Repetition Apps
+6. Retrospective Outliner
+
+How to learn better with Active Recall?
+
+What is Active Recall?
+Active Recall is quizzing yourself whenever you are practising Spaced Repetition.
+
+How to practice Active Recall?
+1. Write questions:
+2. Flashcards:
+3. Toggles:
+4. Teach others:
+5. Enumeration:
+6. Problem Sets:
+7. Pre-test
+
+Happy Learning!</pre>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<div class="divider"></div>
+
+			<section id="quiz">
+				<div class="section-title">
+					<div>
+						<h2>Quiz</h2>
+						<p>Questions load in a new random order every time. Select once, lock it in, and read the immediate explanation.</p>
+					</div>
+				</div>
+				<div class="quiz-sticky">
+					<div class="scoreline">
+						<strong id="quizScore">0 / 40 correct so far</strong>
+						<span id="quizMeta">Answer all questions to reveal the weighted readiness score.</span>
+					</div>
+					<div class="quiz-actions">
+						<button class="btn primary" id="retakeQuiz">Retake Quiz</button>
+					</div>
+				</div>
+				<div class="quiz-card" style="margin-top:16px; padding:20px;">
+					<p class="quiz-intro">For Assertion & Reasoning questions, use the rule shown below once, then answer each question by the correct option letter. The page disables changes after selection to simulate the real exam constraint.</p>
+					<div class="legend">
+						<div><b>A.</b> Both A and R are true, and R is the correct explanation of A.</div>
+						<div><b>B.</b> Both A and R are true, but R is not the correct explanation of A.</div>
+						<div><b>C.</b> A is true, but R is false.</div>
+						<div><b>D.</b> A is false, but R is true.</div>
+					</div>
+				</div>
+				<div class="quiz-pager">
+					<div class="pager-info" id="quizPagerInfo">Question 1 of 40</div>
+					<div class="flash-nav">
+						<button class="btn secondary" id="prevQuiz">Previous</button>
+						<button class="btn secondary" id="nextQuiz">Next</button>
+					</div>
+				</div>
+				<div class="quiz-list" id="quizList"></div>
+				<div class="results-card hidden" id="quizResults">
+					<h3 style="margin-bottom:10px;">Exam Readiness Score Tracker</h3>
+					<div class="results-grid" id="resultsGrid"></div>
+				</div>
+			</section>
+
+			<div class="divider"></div>
+
+			<section id="flashcards">
+				<div class="section-title">
+					<div>
+						<h2>Flashcards</h2>
+						<p>Module 4 is prioritized heavily. Shuffle, filter by module, and flip each card for a fast recall cycle.</p>
+					</div>
+				</div>
+				<div class="flash-shell">
+					<div class="flash-top">
+						<div class="flash-filters" id="flashFilters"></div>
+						<div class="flash-nav">
+							<button class="btn secondary" id="prevCard">Previous</button>
+							<button class="btn secondary" id="nextCard">Next</button>
+							<button class="btn primary" id="shuffleCards">Shuffle</button>
+						</div>
+					</div>
+					<div class="flash-main">
+						<div class="flash-card" id="flashCard" aria-live="polite">
+							<div class="flash-inner">
+								<div class="flash-face flash-front">
+									<div class="flash-label" id="flashModule">Module</div>
+									<div class="flash-term" id="flashFront">Card front</div>
+									<div class="flash-answer muted">Tap or click this card to flip it.</div>
+								</div>
+								<div class="flash-face flash-back">
+									<div class="flash-label">Answer</div>
+									<div class="flash-answer" id="flashBack">Card back</div>
+								</div>
+							</div>
+						</div>
+						<div class="flash-side">
+							<div class="summary-card">
+								<div class="flash-meta">
+									<strong id="flashCounter">Card 1 of 1</strong>
+									<span id="flashTopic">Module focus: All</span>
+								</div>
+							</div>
+							<div class="summary-card">
+								<div class="flash-progress"><div id="flashProgressFill"></div></div>
+								<p class="muted" style="margin-top:12px;">Use the progress bar to keep momentum. The filtered deck stays local and changes instantly.</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<footer class="footer">
+				<div>Built for offline study after load. Smooth scroll, locked answers, copyable full text, randomized quiz order, and module-based flashcards.</div>
+			</footer>
+		</div>
+	</main>
+
+	<script>
+		const module4Text = document.getElementById('module4Text').textContent;
+
+		const quizData = [
+			{ module: 4, type: 'ar', question: 'Assertion (A): Mnemonics work by adding an extra piece of information to the brain\'s "filing cabinet."\nReasoning (R): Research proves that recalling information becomes easier if it is connected or associated with other existing information.', options: ['Both A and R are true, and R is the correct explanation of A.', 'Both A and R are true, but R is not the correct explanation of A.', 'A is true, but R is false.', 'A is false, but R is true.'], answer: 0, explanation: 'Mnemonics create extra associations, and connected information is easier to retrieve.' },
+			{ module: 4, type: 'ar', question: 'Assertion (A): Visual mnemonics allow the brain to process information up to 60,000 times faster than text.\nReasoning (R): Visuals stimulate only the auditory part of the brain, leaving the visual cortex free for other tasks.', options: ['Both A and R are true, and R is the correct explanation of A.', 'Both A and R are true, but R is not the correct explanation of A.', 'A is true, but R is false.', 'A is false, but R is true.'], answer: 2, explanation: 'The speed claim is given in the lesson, and the reasoning is false because visual mnemonics depend on visual processing, not auditory-only processing.' },
+			{ module: 4, type: 'ar', question: 'Assertion (A): Chunking is an effective way to bypass the limitations of short-term memory.\nReasoning (R): Short-term memory can typically hold 5–9 individual items, but it can manage approximately four larger "chunks" of information.', options: ['Both A and R are true, and R is the correct explanation of A.', 'Both A and R are true, but R is not the correct explanation of A.', 'A is true, but R is false.', 'A is false, but R is true.'], answer: 0, explanation: 'Chunking compresses many items into fewer meaningful units, which fits short-term memory limits better.' },
+			{ module: 4, type: 'ar', question: 'Assertion (A): In the "Circle of Competence" model, one should avoid making decisions in areas they are not experts in.\nReasoning (R): Knowing the boundaries of your knowledge helps reduce "blind spots" and prevents costly errors.', options: ['Both A and R are true, and R is the correct explanation of A.', 'Both A and R are true, but R is not the correct explanation of A.', 'A is true, but R is false.', 'A is false, but R is true.'], answer: 0, explanation: 'The model is about knowing where your competence ends so you can avoid risky decisions outside it.' },
+			{ module: 4, type: 'ar', question: 'Assertion (A): Second-order thinking is often overlooked because it requires more cognitive effort than first-order thinking.\nReasoning (R): First-order thinking focuses on immediate consequences, while second-order thinking considers the consequences of those consequences.', options: ['Both A and R are true, and R is the correct explanation of A.', 'Both A and R are true, but R is not the correct explanation of A.', 'A is true, but R is false.', 'A is false, but R is true.'], answer: 0, explanation: 'Second-order thinking is harder because it asks you to think one step beyond the obvious result.' },
+			{ module: 4, type: 'ar', question: 'Assertion (A): The "Cobra Effect" is a classic example of successful second-order thinking.\nReasoning (R): It describes a situation where a solution perfectly solves a problem without any unintended side effects.', options: ['Both A and R are true, and R is the correct explanation of A.', 'Both A and R are true, but R is not the correct explanation of A.', 'A is true, but R is false.', 'A is false, but R is true.'], answer: 3, explanation: 'The Cobra Effect is actually a warning about unintended consequences, so the assertion is false and the reasoning is also false.' },
+			{ module: 4, type: 'ar', question: 'Assertion (A): Occam’s Razor suggests that the most complex explanation is usually the correct one.\nReasoning (R): Complex scenarios account for all possible variables, making them more reliable than simple ones.', options: ['Both A and R are true, and R is the correct explanation of A.', 'Both A and R are true, but R is not the correct explanation of A.', 'A is true, but R is false.', 'A is false, but R is true.'], answer: 3, explanation: 'Occam’s Razor prefers the simplest explanation that fits the evidence.' },
+			{ module: 4, type: 'ar', question: 'Assertion (A): Inversion involves thinking about what you want to avoid rather than what you want to achieve.\nReasoning (R): Approaching a problem from the end (failure) helps identify and prevent potential breaking points.', options: ['Both A and R are true, and R is the correct explanation of A.', 'Both A and R are true, but R is not the correct explanation of A.', 'A is true, but R is false.', 'A is false, but R is true.'], answer: 0, explanation: 'Inversion starts from failure and works backward to avoid it.' },
+			{ module: 4, type: 'ar', question: 'Assertion (A): "Activation Energy" in learning suggests that getting started is often the hardest part of a task.\nReasoning (R): Using a "catalyst" like a short walk or coffee can lower the energy barrier required to begin a study session.', options: ['Both A and R are true, and R is the correct explanation of A.', 'Both A and R are true, but R is not the correct explanation of A.', 'A is true, but R is false.', 'A is false, but R is true.'], answer: 0, explanation: 'The lesson frames activation energy as the effort needed to start, and catalysts make starting easier.' },
+			{ module: 4, type: 'ar', question: 'Assertion (A): Socratic Questioning is a method used to apply "First Principles" thinking.\nReasoning (R): It involves a disciplined process of challenging assumptions and looking for evidence to find fundamental truths.', options: ['Both A and R are true, and R is the correct explanation of A.', 'Both A and R are true, but R is not the correct explanation of A.', 'A is true, but R is false.', 'A is false, but R is true.'], answer: 0, explanation: 'Socratic questioning strips ideas down to evidence and assumptions, which is central to first-principles thinking.' },
+			{ module: 4, type: 'ar', question: 'Assertion (A): Visualization is most effective when it is long and highly complex.\nReasoning (R): Science suggests that visualizing a 30-minute process in one go is better for the brain than 15-second bursts.', options: ['Both A and R are true, and R is the correct explanation of A.', 'Both A and R are true, but R is not the correct explanation of A.', 'A is true, but R is false.', 'A is false, but R is true.'], answer: 3, explanation: 'The lesson says brief, simple visualization is more effective, not long complex blocks.' },
+			{ module: 4, type: 'ar', question: 'Assertion (A): Combining visualization with real-life practice is more effective than visualization alone.\nReasoning (R): The brain needs real-world sensory input to create vivid and accurate mental images for future visualization.', options: ['Both A and R are true, and R is the correct explanation of A.', 'Both A and R are true, but R is not the correct explanation of A.', 'A is true, but R is false.', 'A is false, but R is true.'], answer: 0, explanation: 'The lesson directly says visualization becomes strongest when paired with actual practice.' },
+			{ module: 4, type: 'ar', question: 'Assertion (A): Memory Palaces rely on our natural "associative" memory system.\nReasoning (R): We encode new information better when we "place" it on familiar landmarks in a location we already know well.', options: ['Both A and R are true, and R is the correct explanation of A.', 'Both A and R are true, but R is not the correct explanation of A.', 'A is true, but R is false.', 'A is false, but R is true.'], answer: 0, explanation: 'The method of loci works by attaching new information to familiar places and routes.' },
+			{ module: 4, type: 'ar', question: 'Assertion (A): Desirable difficulty suggests that learning should be as smooth and effortless as possible.\nReasoning (R): Ease and predictability are the primary signals that long-term retention is occurring.', options: ['Both A and R are true, and R is the correct explanation of A.', 'Both A and R are true, but R is not the correct explanation of A.', 'A is true, but R is false.', 'A is false, but R is true.'], answer: 3, explanation: 'Desirable difficulty is the opposite: it uses manageable struggle to improve long-term learning.' },
+			{ module: 4, type: 'ar', question: 'Assertion (A): Interleaving (mixing different subjects) feels harder than "Blocking" (studying one subject fully).\nReasoning (R): While performance during practice might drop, Interleaving strengthens the brain\'s ability to adapt and recognize patterns.', options: ['Both A and R are true, and R is the correct explanation of A.', 'Both A and R are true, but R is not the correct explanation of A.', 'A is true, but R is false.', 'A is false, but R is true.'], answer: 0, explanation: 'Interleaving is more effortful in the moment, but it improves flexible long-term learning.' },
+			{ module: 4, type: 'ar', question: 'Assertion (A): The Dunning-Kruger Effect causes people with low ability to overestimate their competence.\nReasoning (R): These individuals lack the very "meta-cognitive" skills required to recognize their own lack of knowledge.', options: ['Both A and R are true, and R is the correct explanation of A.', 'Both A and R are true, but R is not the correct explanation of A.', 'A is true, but R is false.', 'A is false, but R is true.'], answer: 0, explanation: 'The effect comes from low skill paired with low awareness of that low skill.' },
+			{ module: 4, type: 'ar', question: 'Assertion (A): "Child\'s Hill" in the Dunning-Kruger graph represents the peak of real expertise.\nReasoning (R): After learning a little bit, confidence naturally drops as the learner enters the "Insecure Canyon."', options: ['Both A and R are true, and R is the correct explanation of A.', 'Both A and R are true, but R is not the correct explanation of A.', 'A is true, but R is false.', 'A is false, but R is true.'], answer: 3, explanation: 'Child’s Hill is early confidence, not mastery; confidence drops as real understanding deepens.' },
+			{ module: 2, type: 'ar', question: 'Assertion (A): Procrastination is primarily a time-management problem.\nReasoning (R): It is actually a setback that reduces the time available for deep understanding and reflection.', options: ['Both A and R are true, and R is the correct explanation of A.', 'Both A and R are true, but R is not the correct explanation of A.', 'A is true, but R is false.', 'A is false, but R is true.'], answer: 1, explanation: 'Procrastination harms time management, but the deeper cause is often emotional or reward-based, so the reasoning does not fully explain the assertion.' },
+			{ module: 4, type: 'ar', question: 'Assertion (A): A "Learning Plateau" indicates that the brain has stopped learning the material.\nReasoning (R): Plateaus often mean the brain is consolidating information before moving to a higher level of complexity.', options: ['Both A and R are true, and R is the correct explanation of A.', 'Both A and R are true, but R is not the correct explanation of A.', 'A is true, but R is false.', 'A is false, but R is true.'], answer: 3, explanation: 'A plateau is usually a normal pause in visible progress, not a stop in learning.' },
+			{ module: 2, type: 'ar', question: 'Assertion (A): Dopamine is strictly a "pleasure chemical" released only when we finish a task.\nReasoning (R): Dopamine\'s primary role is motivation and drive, often released during the *anticipation* of progress.', options: ['Both A and R are true, and R is the correct explanation of A.', 'Both A and R are true, but R is not the correct explanation of A.', 'A is true, but R is false.', 'A is false, but R is true.'], answer: 3, explanation: 'Dopamine is about motivation and anticipation, not only final pleasure.' },
+			{ module: 4, type: 'ar', question: 'Assertion (A): "Eustress" is a type of negative stress that causes burnout.\nReasoning (R): Eustress is actually beneficial stress that can improve focus and performance in the short term.', options: ['Both A and R are true, and R is the correct explanation of A.', 'Both A and R are true, but R is not the correct explanation of A.', 'A is true, but R is false.', 'A is false, but R is true.'], answer: 3, explanation: 'Eustress is the helpful kind of stress; the assertion mislabels it.' },
+			{ module: 4, type: 'ar', question: 'Assertion (A): Sleep is the "secret sauce" for memory consolidation.\nReasoning (R): The brain strengthens neural connections and transfers information to long-term memory during sleep.', options: ['Both A and R are true, and R is the correct explanation of A.', 'Both A and R are true, but R is not the correct explanation of A.', 'A is true, but R is false.', 'A is false, but R is true.'], answer: 0, explanation: 'Sleep supports the consolidation of memories, which is why it is critical for learning.' },
+			{ module: 2, type: 'ar', question: 'Assertion (A): Multi-tasking with technology enhances the quality of learning sessions.\nReasoning (R): Constant notifications interrupt deep focus and deplete the brain’s dopamine levels.', options: ['Both A and R are true, and R is the correct explanation of A.', 'Both A and R are true, but R is not the correct explanation of A.', 'A is true, but R is false.', 'A is false, but R is true.'], answer: 3, explanation: 'Multitasking usually damages focus, so the assertion is false.' },
+			{ module: 3, type: 'ar', question: 'Assertion (A): In the C-B-S-C-V mind mapping method, "Visualize" is the final step.\nReasoning (R): Adding colors and symbols helps engage different parts of the brain for better retrieval.', options: ['Both A and R are true, and R is the correct explanation of A.', 'Both A and R are true, but R is not the correct explanation of A.', 'A is true, but R is false.', 'A is false, but R is true.'], answer: 0, explanation: 'The method ends with visual detail, which strengthens memory and clarity.' },
+			{ module: 4, type: 'ar', question: 'Assertion (A): Socratic questioning encourages "Questioning the original question."\nReasoning (R): This final step allows the learner to draw conclusions about the reasoning process itself.', options: ['Both A and R are true, and R is the correct explanation of A.', 'Both A and R are true, but R is not the correct explanation of A.', 'A is true, but R is false.', 'A is false, but R is true.'], answer: 0, explanation: 'The method explicitly includes questioning the original question to check the reasoning chain.' },
+			{ module: 4, type: 'mcq', question: 'Which mnemonic is used for first aid care during a stroke?', options: ['VIBGYOR', 'F.A.S.T', 'PEMDAS', 'HOMES'], answer: 1, explanation: 'F.A.S.T stands for Face, Arms, Speech, Time.' },
+			{ module: 4, type: 'mcq', question: 'In the context of chunking, short-term memory can typically hold how many "chunks"?', options: ['1–2', '4', '10–12', 'Unlimited'], answer: 1, explanation: 'The lesson says short-term memory can hold about four chunks.' },
+			{ module: 4, type: 'mcq', question: 'Who founded IBM and advocated for the "Circle of Competence"?', options: ['Charlie Munger', 'Tom Watson', 'Andrew Huberman', 'Walt Disney'], answer: 1, explanation: 'The lesson attributes the IBM founder quote to Tom Watson.' },
+			{ module: 4, type: 'mcq', question: 'Which mental model states that "simpler explanations are more likely to be true"?', options: ['Second Order Thinking', 'Inversion', 'Occam’s Razor', 'Probabilistic Thinking'], answer: 2, explanation: 'Occam’s Razor prefers the simplest explanation that fits the facts.' },
+			{ module: 4, type: 'mcq', question: 'In the "Method of Loci" (Memory Palace), what does "Loci" mean?', options: ['Logic', 'Loops', 'Places', 'Labels'], answer: 2, explanation: 'Loci is the Latin/Greek-root idea of places or locations.' },
+			{ module: 4, type: 'mcq', question: 'What is the recommended duration for a single visualization session of a specific goal?', options: ['15 seconds', '5 minutes', '1 hour', '15 minutes'], answer: 0, explanation: 'The lesson recommends brief 15-second visualization bursts.' },
+			{ module: 4, type: 'mcq', question: 'According to the Dunning-Kruger Effect, what is the "Insecure Canyon"?', options: ['A place where you know everything.', 'A stage where confidence drops as you realize how much you don\'t know.', 'The final stage of mastery.', 'A total lack of interest in a subject.'], answer: 1, explanation: 'The canyon is the dip in confidence that comes with real learning.' },
+			{ module: 2, type: 'mcq', question: 'Which technique involves doing the hardest task first?', options: ['2-Minute Rule', 'Eat the Frog', 'Socratic Questioning', 'Chunking'], answer: 1, explanation: 'Eat the Frog means tackle the ugliest task first.' },
+			{ module: 4, type: 'mcq', question: 'Which stage of learning occurs *only* while we are asleep?', options: ['Acquisition', 'Recall', 'Consolidation', 'Presentation'], answer: 2, explanation: 'Consolidation is strengthened during sleep.' },
+			{ module: 4, type: 'mcq', question: 'Which part of the brain signals the hypothalamus to trigger a stress response?', options: ['Nucleus', 'Amygdala', 'Villi', 'Mitochondria'], answer: 1, explanation: 'The amygdala detects threat and activates the stress response.' },
+			{ module: 2, type: 'mcq', question: '"Interleaving" is best described as:', options: ['Studying one topic for 10 hours straight.', 'Switching between related concepts to force the brain to differentiate them.', 'Using highlighters to mark every sentence in a book.', 'Visualizing a success 50 times a day.'], answer: 1, explanation: 'Interleaving mixes topics instead of blocking one topic at a time.' },
+			{ module: 4, type: 'mcq', question: 'In the "Shoebox Method," if you get a card wrong in Box 3, where does it go?', options: ['Box 4', 'It stays in Box 3', 'Box 1', 'Retired'], answer: 2, explanation: 'Incorrect cards return to Box 1 for more frequent review.' },
+			{ module: 4, type: 'mcq', question: 'What is "First Principles" thinking?', options: ['Following the advice of the first person you meet.', 'Breaking a complex situation down into its fundamental truths.', 'Ignoring math and logic.', 'Memorizing a textbook word-for-word.'], answer: 1, explanation: 'First principles reduce a problem to its basic truths.' },
+			{ module: 3, type: 'mcq', question: 'Which of the following is an example of "Marginalia"?', options: ['Reading a summary of a book online.', 'Writing "This contradicts the 2024 study" in the margin of your textbook.', 'Highlighting an entire page in yellow.', 'Listening to a podcast while sleeping.'], answer: 1, explanation: 'Marginalia means notes or reactions written in the margins.' },
+			{ module: 2, type: 'mcq', question: 'What is the "2-Minute Rule"?', options: ['If a task takes less than 2 minutes, never do it.', 'Commit to just 2 minutes of effort to lower resistance to starting.', 'You can only learn for 2 minutes at a time.', 'The brain resets every 2 minutes.'], answer: 1, explanation: 'The technique reduces the friction of starting a task.' }
+		];
+
+		const flashcards = [
+			{ module: 4, front: 'What is a mnemonic?', back: 'A pattern or association that helps you remember information better by linking items into an easier-to-recall form.' },
+			{ module: 4, front: 'What is chunking?', back: 'Breaking large information into manageable units or chunks so the brain can store and recall it more easily.' },
+			{ module: 4, front: 'What is the Dunning-Kruger Effect?', back: 'A cognitive bias where people with low ability overestimate their competence because they lack the skill to notice their own gaps.' },
+			{ module: 4, front: 'What is a Memory Palace?', back: 'A method of loci technique that places information along a familiar route or location so visual and spatial memory can retrieve it.' },
+			{ module: 4, front: 'What is Desirable Difficulty?', back: 'A helpful kind of challenge that makes learning harder in the moment but improves long-term retention and transfer.' },
+			{ module: 4, front: 'What is Second Order Thinking?', back: 'Thinking beyond immediate consequences to the consequences of those consequences.' },
+			{ module: 4, front: 'What is Occam\'s Razor?', back: 'The idea that simpler explanations are more likely to be true than complex ones.' },
+			{ module: 4, front: 'What is Inversion?', back: 'A mental model that starts from what you want to avoid and works backward to prevent failure.' },
+			{ module: 2, front: 'What is dopamine\'s primary role?', back: 'Motivation and drive, especially the anticipation of progress and reward.' },
+			{ module: 4, front: 'What are the 5 steps to create a Memory Palace?', back: 'Choose a familiar location, establish permanent items, determine the route, add vivid information to items, and create more palaces for different lists.' },
+			{ module: 3, front: 'What is Spaced Repetition?', back: 'Reviewing material over increasing intervals instead of cramming, so the forgetting curve becomes less steep.' },
+			{ module: 3, front: 'What is Active Recall?', back: 'Testing yourself from memory instead of passively rereading, so information moves toward long-term storage.' },
+			{ module: 3, front: 'What is the Forgetting Curve?', back: 'The decline in remembering information over time when it is not actively reviewed or recalled.' },
+			{ module: 1, front: 'What is a Growth Mindset?', back: 'The belief that ability can be developed through effort, practice, and learning from mistakes.' },
+			{ module: 1, front: 'What is neuroplasticity?', back: 'The brain\'s ability to change and strengthen pathways through practice and learning.' },
+			{ module: 2, front: 'What is the Pomodoro Technique?', back: 'A focused work method using short intervals and breaks, often 25 minutes of work followed by a short break.' },
+			{ module: 3, front: 'What is the Cornell Method?', back: 'A note-taking method that organizes notes into cues, notes, and summary sections.' },
+			{ module: 4, front: 'What is Probabilistic Thinking?', back: 'Estimating how likely an outcome is instead of treating situations as purely black or white.' },
+			{ module: 4, front: 'What is the Circle of Competence?', back: 'The areas where you genuinely have knowledge and experience, which helps you know when to defer to experts.' },
+			{ module: 4, front: 'What is Activation Energy (in learning)?', back: 'The effort barrier that makes starting a task hard; catalysts can lower it and help you begin.' },
+			{ module: 4, front: 'What is the Amygdala in stress?', back: 'The brain structure that detects threat and signals the hypothalamus to start the stress response.' },
+			{ module: 2, front: 'What is the 80/20 rule?', back: 'The idea that a small number of inputs or efforts produce most of the results.' },
+			{ module: 3, front: 'What is Pseudo-Skimming?', back: 'Reading efficiently by identifying filler and focusing attention on the parts that matter most.' },
+			{ module: 1, front: 'What is diffused thinking?', back: 'A relaxed, unfocused mode that helps you make connections, brainstorm, and see the big picture.' },
+			{ module: 1, front: 'What is focused thinking?', back: 'A concentrated, deliberate mode used for analytical, specific, and task-oriented thought.' }
+		];
+
+		const moduleGroups = [
+			{ id: 'all', label: 'All' },
+			{ id: 1, label: 'Module 1' },
+			{ id: 2, label: 'Module 2' },
+			{ id: 3, label: 'Module 3' },
+			{ id: 4, label: 'Module 4' }
+		];
+
+		const moduleThemeNames = { 1: 'Learning Fundamentals', 2: 'Time Management', 3: 'Smart Notes', 4: 'Memory & Resilience' };
+
+		const quizList = document.getElementById('quizList');
+		const quizScore = document.getElementById('quizScore');
+		const quizMeta = document.getElementById('quizMeta');
+		const quizResults = document.getElementById('quizResults');
+		const resultsGrid = document.getElementById('resultsGrid');
+		const retakeQuiz = document.getElementById('retakeQuiz');
+		const prevQuiz = document.getElementById('prevQuiz');
+		const nextQuiz = document.getElementById('nextQuiz');
+		const quizPagerInfo = document.getElementById('quizPagerInfo');
+		const flashFilters = document.getElementById('flashFilters');
+		const flashCard = document.getElementById('flashCard');
+		const flashFront = document.getElementById('flashFront');
+		const flashBack = document.getElementById('flashBack');
+		const flashModule = document.getElementById('flashModule');
+		const flashCounter = document.getElementById('flashCounter');
+		const flashTopic = document.getElementById('flashTopic');
+		const flashProgressFill = document.getElementById('flashProgressFill');
+		const prevCard = document.getElementById('prevCard');
+		const nextCard = document.getElementById('nextCard');
+		const shuffleCards = document.getElementById('shuffleCards');
+		const loading = document.getElementById('loading');
+		const moduleTabs = Array.from(document.querySelectorAll('.module-tab'));
+
+		let quizState = [];
+		let currentQuizIndex = 0;
+		let answeredCount = 0;
+		let correctCount = 0;
+		let answeredByModule = { 1: 0, 2: 0, 3: 0, 4: 0 };
+		let correctByModule = { 1: 0, 2: 0, 3: 0, 4: 0 };
+
+		let flashDeck = [];
+		let flashIndex = 0;
+		let flashFilter = 'all';
+
+		function shuffle(array) {
+			const clone = [...array];
+			for (let i = clone.length - 1; i > 0; i--) {
+				const j = Math.floor(Math.random() * (i + 1));
+				[clone[i], clone[j]] = [clone[j], clone[i]];
+			}
+			return clone;
+		}
+
+		function buildQuiz() {
+			quizState = shuffle(quizData).map((item, index) => ({ ...item, index, answered: false }));
+			currentQuizIndex = 0;
+			renderQuizCard();
+			answeredCount = 0;
+			correctCount = 0;
+			answeredByModule = { 1: 0, 2: 0, 3: 0, 4: 0 };
+			correctByModule = { 1: 0, 2: 0, 3: 0, 4: 0 };
+			quizResults.classList.add('hidden');
+			quizMeta.textContent = 'Answer all questions to reveal the weighted readiness score.';
+			updateScore();
+			updateQuizPager();
+		}
+
+		function renderQuizCard() {
+			const question = quizState[currentQuizIndex];
+			quizPagerInfo.textContent = `Question ${currentQuizIndex + 1} of 40`;
+			quizList.innerHTML = '';
+			const card = document.createElement('article');
+			card.className = 'quiz-card';
+			card.dataset.module = question.module;
+			card.innerHTML = `
+				<div class="question-head">
+					<div>
+						<div class="q-num">Question ${currentQuizIndex + 1} · Module ${question.module}</div>
+						<div class="muted">${moduleThemeNames[question.module]}</div>
+					</div>
+				</div>
+				<div class="question">${escapeHtml(question.question).replace(/\n/g, '<br>')}</div>
+				<div class="quiz-options"></div>
+				<div class="quiz-expl"></div>
+			`;
+			const optionsWrap = card.querySelector('.quiz-options');
+			const expl = card.querySelector('.quiz-expl');
+			question.options.forEach((optionText, optionIndex) => {
+				const btn = document.createElement('button');
+				btn.className = 'quiz-option';
+				btn.innerHTML = `<span class="letter">${String.fromCharCode(65 + optionIndex)}</span><span>${escapeHtml(optionText)}</span>`;
+				btn.disabled = Boolean(question.answered);
+				if (question.answered) {
+					if (optionIndex === question.answer) btn.classList.add('correct');
+					if (optionIndex === question.userAnswer && question.userAnswer !== question.answer) btn.classList.add('incorrect');
+				}
+				btn.addEventListener('click', () => answerQuiz(question, optionIndex));
+				optionsWrap.appendChild(btn);
+			});
+			if (question.answered) {
+				card.classList.add(question.userAnswer === question.answer ? 'correct' : 'incorrect');
+				expl.textContent = question.explanation;
+			}
+			quizList.appendChild(card);
+			updateQuizPager();
+		}
+
+		function answerQuiz(question, selectedIndex) {
+			if (question.answered) return;
+			question.answered = true;
+			question.userAnswer = selectedIndex;
+			answeredCount += 1;
+			answeredByModule[question.module] += 1;
+			const activeCard = quizList.querySelector('.quiz-card');
+			const buttons = Array.from(activeCard.querySelectorAll('.quiz-option'));
+			buttons.forEach((btn, idx) => {
+				btn.disabled = true;
+				if (idx === question.answer) btn.classList.add('correct');
+				if (idx === selectedIndex && selectedIndex !== question.answer) btn.classList.add('incorrect');
+			});
+			activeCard.classList.add(selectedIndex === question.answer ? 'correct' : 'incorrect');
+			if (selectedIndex === question.answer) {
+				correctCount += 1;
+				correctByModule[question.module] += 1;
+			}
+			activeCard.querySelector('.quiz-expl').textContent = question.explanation;
+			updateScore();
+			if (answeredCount === quizData.length) showResults();
+			quizState[currentQuizIndex] = question;
+		}
+
+		function updateScore() {
+			quizScore.textContent = `${correctCount} / 40 correct so far`;
+			quizMeta.textContent = `${answeredCount} answered · ${40 - answeredCount} left`;
+		}
+
+		function updateQuizPager() {
+			prevQuiz.disabled = currentQuizIndex === 0;
+			nextQuiz.disabled = currentQuizIndex === quizState.length - 1;
+			quizPagerInfo.textContent = `Question ${currentQuizIndex + 1} of 40`;
+		}
+
+		function showResults() {
+			const totalPercent = Math.round((correctCount / 40) * 100);
+			const weighted = ((correctByModule[1] / 8) * 20) + ((correctByModule[2] / 8) * 20) + ((correctByModule[3] / 8) * 20) + ((correctByModule[4] / 16) * 40);
+			const focus = [1, 2, 3, 4]
+				.map(module => ({ module, score: correctByModule[module], total: module === 4 ? 16 : 8 }))
+				.sort((a, b) => (a.score / a.total) - (b.score / b.total))[0];
+
+			resultsGrid.innerHTML = `
+				<div class="result-item"><strong>Total Score</strong><span>${correctCount} / 40 correct · ${totalPercent}%</span></div>
+				<div class="result-item"><strong>Weighted Score</strong><span>${weighted.toFixed(1)} / 100</span></div>
+				<div class="result-item"><strong>Module 1</strong><span>${correctByModule[1]} / 8 correct (20%)</span></div>
+				<div class="result-item"><strong>Module 2</strong><span>${correctByModule[2]} / 8 correct (20%)</span></div>
+				<div class="result-item"><strong>Module 3</strong><span>${correctByModule[3]} / 8 correct (20%)</span></div>
+				<div class="result-item"><strong>Module 4</strong><span>${correctByModule[4]} / 16 correct (40%)</span></div>
+				<div class="result-item" style="grid-column: 1 / -1;"><strong>Needs attention</strong><span>Focus next on Module ${focus.module}: ${moduleThemeNames[focus.module]}</span></div>
+			`;
+			quizResults.classList.remove('hidden');
+			quizMeta.textContent = totalPercent >= 80 ? 'Strong result. Review the weakest module, then retake for speed.' : 'Review the explanations, then retake the quiz with the flashcards.';
+		}
+
+		function buildFlashcards() {
+			flashFilters.innerHTML = '';
+			moduleGroups.forEach(group => {
+				const button = document.createElement('button');
+				button.textContent = group.label;
+				button.className = `tab-btn${group.id === flashFilter ? ' active' : ''}`;
+				button.addEventListener('click', () => {
+					flashFilter = group.id;
+					flashIndex = 0;
+					buildFlashcards();
+				});
+				flashFilters.appendChild(button);
+			});
+
+			flashDeck = shuffle(flashcards.filter(card => flashFilter === 'all' ? true : card.module === flashFilter));
+			if (!flashDeck.length) flashDeck = [{ module: 4, front: 'No cards', back: 'No cards available for this filter.' }];
+			updateFlashcard();
+		}
+
+		function splitBlocks(text) {
+			return text.split(/\n\s*\n+/).map(block => block.trim()).filter(Boolean);
+		}
+
+		function firstSentence(text) {
+			const cleaned = text.replace(/\s+/g, ' ').trim();
+			const match = cleaned.match(/^(.+?[.!?])(\s|$)/);
+			return (match ? match[1] : cleaned).slice(0, 180);
+		}
+
+		function conciseTitle(text, fallback) {
+			const trimmed = text.replace(/\s+/g, ' ').trim();
+			if (/^(what|how|why|when|where|who|step|introduction|bonus content|conclusion|summary|what is|what are)\b/i.test(trimmed)) {
+				return trimmed.replace(/:$/, '');
+			}
+			if (/^\d+[.)]/.test(trimmed)) return trimmed.replace(/\s+/g, ' ').slice(0, 70);
+			return fallback || trimmed.slice(0, 54);
+		}
+
+		function renderStudyReader(sourceElement) {
+			const sourceText = sourceElement.textContent.trim();
+			const blocks = splitBlocks(sourceText);
+			const reader = document.createElement('div');
+			reader.className = 'study-reader';
+			const outline = document.createElement('div');
+			outline.className = 'study-outline';
+			blocks.slice(0, 10).forEach(block => {
+				const firstLine = block.split('\n')[0].trim();
+				if (firstLine && firstLine.length < 72) {
+					const chip = document.createElement('span');
+					chip.className = 'study-chip';
+					chip.textContent = conciseTitle(firstLine, firstLine);
+					outline.appendChild(chip);
+				}
+			});
+			if (outline.childNodes.length) reader.appendChild(outline);
+			blocks.forEach((block, index) => {
+				const lines = block.split('\n');
+				const heading = lines[0].trim();
+				const body = lines.slice(1).join('\n').trim();
+				const summary = firstSentence(body || heading);
+				const unit = document.createElement('details');
+				unit.className = 'study-unit';
+				if (index < 1) unit.open = true;
+				unit.innerHTML = `
+					<summary>${escapeHtml(conciseTitle(heading, heading))}</summary>
+					<div class="study-summary">${escapeHtml(summary)}${body ? ' · Tap to open full text.' : ''}</div>
+					<div class="study-body">${escapeHtml(body || heading).replace(/\n/g, '<br>')}</div>
+				`;
+				reader.appendChild(unit);
+			});
+			sourceElement.insertAdjacentElement('beforebegin', reader);
+			sourceElement.classList.add('module-source');
+		}
+
+		function updateFlashcard() {
+			const card = flashDeck[flashIndex];
+			flashFront.textContent = card.front;
+			flashBack.textContent = card.back;
+			flashModule.textContent = `Module ${card.module}`;
+			flashTopic.textContent = `Module focus: ${flashFilter === 'all' ? 'All' : moduleThemeNames[flashFilter] || moduleThemeNames[card.module]}`;
+			flashCounter.textContent = `Card ${flashIndex + 1} of ${flashDeck.length}`;
+			flashProgressFill.style.width = `${((flashIndex + 1) / flashDeck.length) * 100}%`;
+			flashCard.classList.remove('flipped');
+		}
+
+		function escapeHtml(str) {
+			return String(str)
+				.replaceAll('&', '&amp;')
+				.replaceAll('<', '&lt;')
+				.replaceAll('>', '&gt;')
+				.replaceAll('"', '&quot;')
+				.replaceAll("'", '&#39;');
+		}
+
+		function copyText(target, messageId) {
+			navigator.clipboard.writeText(target).then(() => {
+				const node = document.getElementById(messageId);
+				node.textContent = 'Copied!';
+				setTimeout(() => { node.textContent = ''; }, 1500);
+			});
+		}
+
+		document.getElementById('copyModule4Top').addEventListener('click', () => copyText(module4Text, 'copyModule4MsgTop'));
+		retakeQuiz.addEventListener('click', buildQuiz);
+		prevQuiz.addEventListener('click', () => {
+			currentQuizIndex = (currentQuizIndex - 1 + quizState.length) % quizState.length;
+			renderQuizCard();
+		});
+		nextQuiz.addEventListener('click', () => {
+			currentQuizIndex = (currentQuizIndex + 1) % quizState.length;
+			renderQuizCard();
+		});
+		flashCard.addEventListener('click', () => flashCard.classList.toggle('flipped'));
+		prevCard.addEventListener('click', () => {
+			flashIndex = (flashIndex - 1 + flashDeck.length) % flashDeck.length;
+			updateFlashcard();
+		});
+		nextCard.addEventListener('click', () => {
+			flashIndex = (flashIndex + 1) % flashDeck.length;
+			updateFlashcard();
+		});
+		shuffleCards.addEventListener('click', () => {
+			flashDeck = shuffle(flashDeck);
+			flashIndex = 0;
+			updateFlashcard();
+		});
+
+		moduleTabs.forEach(tab => {
+			tab.addEventListener('click', () => {
+				moduleTabs.forEach(btn => btn.classList.remove('active'));
+				document.querySelectorAll('.module-panel').forEach(panel => panel.classList.remove('active'));
+				tab.classList.add('active');
+				document.getElementById(tab.dataset.target).classList.add('active');
+			});
+		});
+
+		document.querySelectorAll('.nav-links a').forEach(link => {
+			link.addEventListener('click', () => {
+				document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+				link.classList.add('active');
+			});
+		});
+
+		buildQuiz();
+		document.querySelectorAll('.module-text, #module4Text').forEach(el => el.classList.add('hidden-source'));
+		buildFlashcards();
+
+		window.addEventListener('load', () => {
+			setTimeout(() => loading.classList.add('hidden'), 450);
+		});
+	</script>
+</body>
+</html>
